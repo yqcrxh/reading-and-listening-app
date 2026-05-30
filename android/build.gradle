@@ -1,0 +1,30 @@
+allprojects {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = 'C:/flutter_build/reading_app'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+subprojects {
+    plugins.withId('com.android.application') {
+        android.buildToolsVersion = '36.1.0'
+    }
+    plugins.withId('com.android.library') {
+        android.buildToolsVersion = '36.1.0'
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
